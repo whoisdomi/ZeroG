@@ -20,6 +20,10 @@ def tools(checkout):
   return zg, src
 
 
+def job_network(spec):
+  return any("network" in job for job in (spec.get("service") or {}, *(spec.get("workers") or {}).values()))
+
+
 def studio_features(item):
   service = item.get("port", {}).get("extension", {}).get("service", {})
   return (item.get("optionalDepends") or any(v.startswith(("^", "~")) for v in item.get("depends", {}).values())
@@ -41,7 +45,7 @@ def release_api(checkout, modules):
     port = item.get("port", {})
     hooks = "Hooks2" if port.get("hooks") == 2 else "Hooks"
     radar = "Radar2" if port.get("radar") == 2 else "Radar"
-    needs = {"Workers": port.get("extension", {}).get("workers"), "HeadPose": "head_pose" in port.get("extension", {}).get("access", []),
+    needs = {"JobNetwork": job_network(port.get("extension", {})), "Workers": port.get("extension", {}).get("workers"), "HeadPose": "head_pose" in port.get("extension", {}).get("access", []),
              "Studio": studio_features(item), "Extensions": port.get("extension"), hooks: port.get("hooks"),
              "System": port.get("system"), radar: port.get("radar"), "ExternalPort": port,
              "Relationships": item.get("depends") or item.get("conflicts"), "StarBoard": item.get("starboard"),
@@ -304,7 +308,7 @@ def add_module(manifest):
       if (not isinstance(spec, dict) or type(spec.get("version")) is not int or spec["version"] != 1 or
           type(spec.get("access")) is not list):
         raise ValueError(f"Use extension version 1 with declared access in {manifest}")
-      index["format"] = max(14 if spec.get("workers") else 13 if "head_pose" in spec["access"] else 10, index["format"])
+      index["format"] = max(15 if job_network(spec) else 14 if spec.get("workers") else 13 if "head_pose" in spec["access"] else 10, index["format"])
     standalone = extension and not (system or port["platforms"] or port["firmware"])
     radar = isinstance(port, dict) and "radar" in port
     hooks = isinstance(port, dict) and "hooks" in port
