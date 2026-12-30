@@ -1,412 +1,460 @@
 {
-  "format": 1,
+  "format": 15,
   "name": "Firestar’s Workshop",
   "modules": [
     {
-      "id": "dodge-intrepid",
-      "name": "Dodge Intrepid Port",
-      "author": "firestar5683",
-      "version": "1.0.0",
-      "description": "2003 Dodge Intrepid · LH platform. A native example port for the SE, ES and SXT. Dashcam Mode only.",
-      "notes": "Install while parked and restart. Pick Dodge Intrepid 2003 in Vehicle Settings and restart again. No steering, cruise or automatic detection. Return to Auto before disabling.",
-      "pictures": [
-        "pictures/intrepid.jpg"
+      "id": "engine-sounds",
+      "name": "Engine Sounds",
+      "version": "0.1.0",
+      "author": "whoisdomi",
+      "description": "Engine sound through your car speakers that follows speed and gas. Choose and download engines while parked.",
+      "experimental": true,
+      "settings": [
+        {
+          "id": "active",
+          "type": "toggle",
+          "label": "Play engine sounds",
+          "default": true
+        },
+        {
+          "id": "pedal",
+          "type": "toggle",
+          "label": "Follow the gas pedal on supported cars",
+          "default": true
+        }
       ],
-      "base": "375657d241cef13a252b1140813d8e6ef3f78512",
-      "requires": {
-        "opendbc_repo/opendbc/car/values.py": "23ddf2a50b4001da0a49f5fc421a8192449a136e",
-        "opendbc_repo/opendbc/car/torque_data/substitute.toml": "e5bf2d33ed497b39383213aa35a86ab208701fd7"
+      "port": {
+        "platforms": [],
+        "dashcam": false,
+        "firmware": {},
+        "extension": {
+          "version": 1,
+          "access": [
+            "python",
+            "vehicle",
+            "can",
+            "audio",
+            "actions",
+            "display",
+            "storage",
+            "network"
+          ],
+          "service": {
+            "events": [
+              "startup",
+              "tick",
+              "action"
+            ],
+            "mode": "parked",
+            "period": 1,
+            "network": false
+          },
+          "workers": {
+            "player": {
+              "mode": "driving",
+              "when": "active",
+              "intervalMs": 500,
+              "network": false
+            },
+            "downloads": {
+              "mode": "parked",
+              "intervalMs": 1000
+            }
+          },
+          "views": [
+            {
+              "id": "now",
+              "surface": "galaxy",
+              "title": "Engine",
+              "text": "Starts after a restart",
+              "key": "now"
+            },
+            {
+              "id": "louder",
+              "surface": "galaxy",
+              "title": "Volume",
+              "text": "Turn up",
+              "key": "volume",
+              "action": "volume_up"
+            },
+            {
+              "id": "quieter",
+              "surface": "galaxy",
+              "title": "Volume",
+              "text": "Turn down",
+              "key": "volume",
+              "action": "volume_down"
+            },
+            {
+              "id": "bmw_m3",
+              "surface": "galaxy",
+              "title": "BMW M3",
+              "text": "Waiting",
+              "key": "engine_bmw_m3",
+              "action": "choose_bmw_m3"
+            },
+            {
+              "id": "bmw_m3_deep",
+              "surface": "galaxy",
+              "title": "BMW M3 Deep",
+              "text": "Waiting",
+              "key": "engine_bmw_m3_deep",
+              "action": "choose_bmw_m3_deep"
+            },
+            {
+              "id": "f1_car",
+              "surface": "galaxy",
+              "title": "F1 Car",
+              "text": "Waiting",
+              "key": "engine_f1_car",
+              "action": "choose_f1_car"
+            },
+            {
+              "id": "ferrari_f136",
+              "surface": "galaxy",
+              "title": "Ferrari F136",
+              "text": "Waiting",
+              "key": "engine_ferrari_f136",
+              "action": "choose_ferrari_f136"
+            },
+            {
+              "id": "hellcat",
+              "surface": "galaxy",
+              "title": "Hellcat",
+              "text": "Waiting",
+              "key": "engine_hellcat",
+              "action": "choose_hellcat"
+            },
+            {
+              "id": "ioniq_5n",
+              "surface": "galaxy",
+              "title": "Ioniq 5N Ignition",
+              "text": "Waiting",
+              "key": "engine_ioniq_5n",
+              "action": "choose_ioniq_5n"
+            },
+            {
+              "id": "jaguar_ftype",
+              "surface": "galaxy",
+              "title": "Jaguar F-Type",
+              "text": "Waiting",
+              "key": "engine_jaguar_ftype",
+              "action": "choose_jaguar_ftype"
+            },
+            {
+              "id": "lfa",
+              "surface": "galaxy",
+              "title": "LFA",
+              "text": "Waiting",
+              "key": "engine_lfa",
+              "action": "choose_lfa"
+            },
+            {
+              "id": "nissan_super_gt",
+              "surface": "galaxy",
+              "title": "Nissan Super GT1",
+              "text": "Waiting",
+              "key": "engine_nissan_super_gt",
+              "action": "choose_nissan_super_gt"
+            },
+            {
+              "id": "nissan_super_gt2",
+              "surface": "galaxy",
+              "title": "Nissan Super GT2",
+              "text": "Waiting",
+              "key": "engine_nissan_super_gt2",
+              "action": "choose_nissan_super_gt2"
+            },
+            {
+              "id": "supra_turbo",
+              "surface": "galaxy",
+              "title": "Supra Turbo",
+              "text": "Waiting",
+              "key": "engine_supra_turbo",
+              "action": "choose_supra_turbo"
+            },
+            {
+              "id": "last",
+              "surface": "galaxy",
+              "title": "Last drive",
+              "text": "No drives yet",
+              "key": "last"
+            },
+            {
+              "id": "remove",
+              "surface": "galaxy",
+              "title": "Downloads",
+              "text": "Delete every downloaded engine",
+              "action": "remove_downloads"
+            }
+          ]
+        }
       },
       "files": [
         {
-          "path": "opendbc_repo/opendbc/car/dodge/interface.py",
-          "size": 386,
-          "sha256": "60daa331b69ca3a7d8ab0b4f5eb46fb91fa1aae85b49c38881305fece1741d08"
+          "path": "extension/LICENSE.txt",
+          "size": 4510,
+          "sha256": "f1caed4e3ec193ba72467551c08f2c403f6c7556ecdad4b8633f70dd5bec18ea"
         },
         {
-          "path": "opendbc_repo/opendbc/car/dodge/values.py",
-          "size": 382,
-          "sha256": "1eb0192a7d344871309fa796b3b656cf64294b936a00945c960ddb4df5c1597c"
+          "path": "extension/banks/lfa/bank.json",
+          "size": 2483,
+          "sha256": "d1e53ed086248662d06afe668d54e1fe8238afdb60b507bdbb48ca77a8845b18"
         },
         {
-          "path": "opendbc_repo/opendbc/car/torque_data/substitute.toml",
-          "size": 5553,
-          "sha256": "1225ea35ddbf71b358f31dc38c555df28ae5912188a8ca2a9ce1d271885e1002"
+          "path": "extension/banks/lfa/off_10500.wav",
+          "size": 144866,
+          "sha256": "e735e8deaf1ddfe5c40836fbcc03ba3e5a9039fa6721d64ed8fefa980540e8ac"
         },
         {
-          "path": "opendbc_repo/opendbc/car/values.py",
-          "size": 1357,
-          "sha256": "dbe68125c50117bbf883b48bac86c0b832cc93c59f5d65a4fe2983cd81bd1124"
+          "path": "extension/banks/lfa/off_11250.wav",
+          "size": 144428,
+          "sha256": "16bbaddde011636c2597f734569698ef872b027c2e7be4defad0e52135a3028c"
         },
         {
-          "path": "pictures/intrepid.jpg",
-          "size": 74111,
-          "sha256": "14bc7266787cd8908631612e4229515e6c944ca4e666358e8053b0f6c591a17f"
-        }
-      ]
-    },
-    {
-      "id": "sad-trombone",
-      "name": "Sad Trombone",
-      "version": "1.0.2",
-      "author": "firestar5683",
-      "description": "Keep your current theme. Add one profoundly disappointed trombone.",
-      "notes": "Louder engage chime. All other sounds stay the same.",
-      "files": [
+          "path": "extension/banks/lfa/off_12000.wav",
+          "size": 144044,
+          "sha256": "485d41c71713d1a5ff000efdadae0fbc3bf513d0d444f629a0ab2d415efb27b6"
+        },
         {
-          "path": "engage.wav",
-          "size": 201678,
-          "sha256": "a64b0e199b5070d5a73cdf510c2141ef4f2d3e9d79466aeb909fe89af2708412"
-        }
-      ]
-    },
-    {
-      "id": "starboard",
-      "name": "StarBoard",
-      "version": "1.0.0",
-      "author": "firestar5683",
-      "description": "Pick a style for your onroad screen, or mix the road from one with the widgets from another. Your layout stays right where you left it.",
-      "notes": "Open Galaxy → Settings → ZeroG to mix styles. Turn it off to get your colors back.",
-      "starboard": {
-        "version": 1,
-        "styles": [
-          {
-            "name": "Nebula",
-            "palette": {
-              "cardFill": "#19132BED",
-              "cardBorder": "#C1A0FFCB",
-              "text": "#F7F2FFFF"
-            },
-            "roadColors": {
-              "large": {
-                "path": "#A683FFFF",
-                "pathEdge": "#E7DAFFFF",
-                "laneLines": "#F5F1FFFF",
-                "pathMode": "color"
-              },
-              "compact": {
-                "path": "#A683FFFF",
-                "pathEdge": "#E7DAFFFF",
-                "laneLines": "#F5F1FFFF",
-                "pathMode": "color"
-              }
-            },
-            "widgetColors": {
-              "large": {
-                "weather": {
-                  "cardFill": "#19132BED",
-                  "cardBorder": "#C1A0FFCB",
-                  "text": "#F7F2FFFF"
-                },
-                "cruise_limits": {
-                  "cardFill": "#19132BED",
-                  "cardBorder": "#C1A0FFCB",
-                  "text": "#F7F2FFFF"
-                },
-                "current_speed": {
-                  "text": "#C1A0FFFF"
-                },
-                "clock": {
-                  "text": "#C1A0FFFF"
-                }
-              },
-              "compact": {
-                "weather": {
-                  "cardFill": "#19132BED",
-                  "cardBorder": "#C1A0FFCB",
-                  "text": "#F7F2FFFF"
-                },
-                "max_speed": {
-                  "text": "#C1A0FFFF"
-                },
-                "clock": {
-                  "text": "#C1A0FFFF"
-                }
-              }
-            }
-          },
-          {
-            "name": "Aurora",
-            "palette": {
-              "cardFill": "#072B31ED",
-              "cardBorder": "#56F3D3CB",
-              "text": "#E4FFFDFF"
-            },
-            "roadColors": {
-              "large": {
-                "path": "#16D4AAFF",
-                "pathEdge": "#A2FFEEFF",
-                "laneLines": "#CFFFF3FF",
-                "pathMode": "color"
-              },
-              "compact": {
-                "path": "#16D4AAFF",
-                "pathEdge": "#A2FFEEFF",
-                "laneLines": "#CFFFF3FF",
-                "pathMode": "color"
-              }
-            },
-            "widgetColors": {
-              "large": {
-                "weather": {
-                  "cardFill": "#072B31ED",
-                  "cardBorder": "#56F3D3CB",
-                  "text": "#E4FFFDFF"
-                },
-                "cruise_limits": {
-                  "cardFill": "#072B31ED",
-                  "cardBorder": "#56F3D3CB",
-                  "text": "#E4FFFDFF"
-                },
-                "current_speed": {
-                  "text": "#56F3D3FF"
-                },
-                "clock": {
-                  "text": "#56F3D3FF"
-                }
-              },
-              "compact": {
-                "weather": {
-                  "cardFill": "#072B31ED",
-                  "cardBorder": "#56F3D3CB",
-                  "text": "#E4FFFDFF"
-                },
-                "max_speed": {
-                  "text": "#56F3D3FF"
-                },
-                "clock": {
-                  "text": "#56F3D3FF"
-                }
-              }
-            }
-          },
-          {
-            "name": "Solar",
-            "palette": {
-              "cardFill": "#301E17ED",
-              "cardBorder": "#FFBC72CB",
-              "text": "#FFF5DDFF"
-            },
-            "roadColors": {
-              "large": {
-                "path": "#FFA556FF",
-                "pathEdge": "#FFE3A3FF",
-                "laneLines": "#FFF2D0FF",
-                "pathMode": "color"
-              },
-              "compact": {
-                "path": "#FFA556FF",
-                "pathEdge": "#FFE3A3FF",
-                "laneLines": "#FFF2D0FF",
-                "pathMode": "color"
-              }
-            },
-            "widgetColors": {
-              "large": {
-                "weather": {
-                  "cardFill": "#301E17ED",
-                  "cardBorder": "#FFBC72CB",
-                  "text": "#FFF5DDFF"
-                },
-                "cruise_limits": {
-                  "cardFill": "#301E17ED",
-                  "cardBorder": "#FFBC72CB",
-                  "text": "#FFF5DDFF"
-                },
-                "current_speed": {
-                  "text": "#FFBC72FF"
-                },
-                "clock": {
-                  "text": "#FFBC72FF"
-                }
-              },
-              "compact": {
-                "weather": {
-                  "cardFill": "#301E17ED",
-                  "cardBorder": "#FFBC72CB",
-                  "text": "#FFF5DDFF"
-                },
-                "max_speed": {
-                  "text": "#FFBC72FF"
-                },
-                "clock": {
-                  "text": "#FFBC72FF"
-                }
-              }
-            }
-          },
-          {
-            "name": "Glacier",
-            "palette": {
-              "cardFill": "#0C203BED",
-              "cardBorder": "#78C8FFCB",
-              "text": "#EDF9FFFF"
-            },
-            "roadColors": {
-              "large": {
-                "path": "#4CABFFFF",
-                "pathEdge": "#BFEAFFFF",
-                "laneLines": "#EDF8FFFF",
-                "pathMode": "color"
-              },
-              "compact": {
-                "path": "#4CABFFFF",
-                "pathEdge": "#BFEAFFFF",
-                "laneLines": "#EDF8FFFF",
-                "pathMode": "color"
-              }
-            },
-            "widgetColors": {
-              "large": {
-                "weather": {
-                  "cardFill": "#0C203BED",
-                  "cardBorder": "#78C8FFCB",
-                  "text": "#EDF9FFFF"
-                },
-                "cruise_limits": {
-                  "cardFill": "#0C203BED",
-                  "cardBorder": "#78C8FFCB",
-                  "text": "#EDF9FFFF"
-                },
-                "current_speed": {
-                  "text": "#78C8FFFF"
-                },
-                "clock": {
-                  "text": "#78C8FFFF"
-                }
-              },
-              "compact": {
-                "weather": {
-                  "cardFill": "#0C203BED",
-                  "cardBorder": "#78C8FFCB",
-                  "text": "#EDF9FFFF"
-                },
-                "max_speed": {
-                  "text": "#78C8FFFF"
-                },
-                "clock": {
-                  "text": "#78C8FFFF"
-                }
-              }
-            }
-          },
-          {
-            "name": "Rose",
-            "palette": {
-              "cardFill": "#35172AED",
-              "cardBorder": "#FF96B8CB",
-              "text": "#FFF1F8FF"
-            },
-            "roadColors": {
-              "large": {
-                "path": "#F46DA4FF",
-                "pathEdge": "#FFD4E5FF",
-                "laneLines": "#FFF0F6FF",
-                "pathMode": "color"
-              },
-              "compact": {
-                "path": "#F46DA4FF",
-                "pathEdge": "#FFD4E5FF",
-                "laneLines": "#FFF0F6FF",
-                "pathMode": "color"
-              }
-            },
-            "widgetColors": {
-              "large": {
-                "weather": {
-                  "cardFill": "#35172AED",
-                  "cardBorder": "#FF96B8CB",
-                  "text": "#FFF1F8FF"
-                },
-                "cruise_limits": {
-                  "cardFill": "#35172AED",
-                  "cardBorder": "#FF96B8CB",
-                  "text": "#FFF1F8FF"
-                },
-                "current_speed": {
-                  "text": "#FF96B8FF"
-                },
-                "clock": {
-                  "text": "#FF96B8FF"
-                }
-              },
-              "compact": {
-                "weather": {
-                  "cardFill": "#35172AED",
-                  "cardBorder": "#FF96B8CB",
-                  "text": "#FFF1F8FF"
-                },
-                "max_speed": {
-                  "text": "#FF96B8FF"
-                },
-                "clock": {
-                  "text": "#FF96B8FF"
-                }
-              }
-            }
-          },
-          {
-            "name": "Lunar",
-            "palette": {
-              "cardFill": "#111316ED",
-              "cardBorder": "#D4DAE1CB",
-              "text": "#FFFFFFFF"
-            },
-            "roadColors": {
-              "large": {
-                "path": "#B2BCCAFF",
-                "pathEdge": "#F6FCFFFF",
-                "laneLines": "#E0E6EFFF",
-                "pathMode": "color"
-              },
-              "compact": {
-                "path": "#B2BCCAFF",
-                "pathEdge": "#F6FCFFFF",
-                "laneLines": "#E0E6EFFF",
-                "pathMode": "color"
-              }
-            },
-            "widgetColors": {
-              "large": {
-                "weather": {
-                  "cardFill": "#111316ED",
-                  "cardBorder": "#D4DAE1CB",
-                  "text": "#FFFFFFFF"
-                },
-                "cruise_limits": {
-                  "cardFill": "#111316ED",
-                  "cardBorder": "#D4DAE1CB",
-                  "text": "#FFFFFFFF"
-                },
-                "current_speed": {
-                  "text": "#D4DAE1FF"
-                },
-                "clock": {
-                  "text": "#D4DAE1FF"
-                }
-              },
-              "compact": {
-                "weather": {
-                  "cardFill": "#111316ED",
-                  "cardBorder": "#D4DAE1CB",
-                  "text": "#FFFFFFFF"
-                },
-                "max_speed": {
-                  "text": "#D4DAE1FF"
-                },
-                "clock": {
-                  "text": "#D4DAE1FF"
-                }
-              }
-            }
-          }
-        ]
-      },
-      "files": [
+          "path": "extension/banks/lfa/off_12750.wav",
+          "size": 143706,
+          "sha256": "e3fd34227fc2e0f05c5dad5cd4aaa5942518e8dfb3f32f915c8d0bead536a8e0"
+        },
         {
-          "path": "theme.json",
-          "size": 1081,
-          "sha256": "92f8a76c0ff5b5f2a410e3df6dc1204b42e49a6958fa94c5c9454ed2e255d175"
+          "path": "extension/banks/lfa/off_13500.wav",
+          "size": 143404,
+          "sha256": "19941a086b2a54065df7f9c727ee0d62ce0cabddb209bd21b23b6ba9d132c558"
+        },
+        {
+          "path": "extension/banks/lfa/off_1500.wav",
+          "size": 138284,
+          "sha256": "34f791176eccaa2ca1e5cae56d2a9b409b00dabd9fa063eb3b74cfed2d480276"
+        },
+        {
+          "path": "extension/banks/lfa/off_2250.wav",
+          "size": 145964,
+          "sha256": "1875a24cb5b231871d8c03883d09379825e36178cf961d26844bfaf3b8a23928"
+        },
+        {
+          "path": "extension/banks/lfa/off_3000.wav",
+          "size": 144044,
+          "sha256": "be672da657d792047516c2e2741b92c738f38e935e8080e9ae1de7e63c3c9af7"
+        },
+        {
+          "path": "extension/banks/lfa/off_3750.wav",
+          "size": 142892,
+          "sha256": "dfafa54d2fcab6bea80a9b1ae1baad9432872e7727af85eb8829b09545a559df"
+        },
+        {
+          "path": "extension/banks/lfa/off_4500.wav",
+          "size": 145964,
+          "sha256": "c551dd7aa1a0e6f632ec041934f1c4835235827972817b35cbd09c09a3638b5a"
+        },
+        {
+          "path": "extension/banks/lfa/off_5250.wav",
+          "size": 144866,
+          "sha256": "422cad6272ac00ba1a3b43363460e9bacefd8e5eb2d68db9dfeec6f12b01c5d0"
+        },
+        {
+          "path": "extension/banks/lfa/off_6000.wav",
+          "size": 144044,
+          "sha256": "591d1a1c9de07c962be610ed11285f2373dc3c300d099a3e33d88e5f3874a138"
+        },
+        {
+          "path": "extension/banks/lfa/off_6750.wav",
+          "size": 143404,
+          "sha256": "499bbb18a09022830241cdcae201d95bd9aba29eb56f32898c42c0a8a66a36de"
+        },
+        {
+          "path": "extension/banks/lfa/off_7500.wav",
+          "size": 142892,
+          "sha256": "48fda3d7d3bdd669ef76d180ab071774140cd4ee011e179fc3cffbe3f0634962"
+        },
+        {
+          "path": "extension/banks/lfa/off_8250.wav",
+          "size": 144568,
+          "sha256": "778194ff7f4147a06b5a4fad5a0098cdd9a37374a8b50bc57898d8250e4131c3"
+        },
+        {
+          "path": "extension/banks/lfa/off_9000.wav",
+          "size": 144044,
+          "sha256": "18233361ac7d4d9e3f9c41ea7d308174abddf5e9856e49b5649dd34a81713f47"
+        },
+        {
+          "path": "extension/banks/lfa/off_9750.wav",
+          "size": 143600,
+          "sha256": "8b255e83656ecdd9dc083494600e833b37b1feda3c5c66afe8c8d0dc6cd2dbd6"
+        },
+        {
+          "path": "extension/banks/lfa/on_10500.wav",
+          "size": 144866,
+          "sha256": "fa3d5df4d9c2a4ec6eebab7a686ff21056f3a5248508e235752e20d7addad9ab"
+        },
+        {
+          "path": "extension/banks/lfa/on_11250.wav",
+          "size": 144428,
+          "sha256": "ebf66a594e3b7436a8d4c14da63664bd40089a9559af613349d3ef1d5fafa566"
+        },
+        {
+          "path": "extension/banks/lfa/on_12000.wav",
+          "size": 144044,
+          "sha256": "f1a1aa54fc6e861199c9a3f67ccfea2eb3b2fe7c557266e1027352e7ee5f8cc6"
+        },
+        {
+          "path": "extension/banks/lfa/on_12750.wav",
+          "size": 143706,
+          "sha256": "10f7b72ac86373d6850c55807e1ac47e02554b931c0bdafdf27e76fdc3825b8b"
+        },
+        {
+          "path": "extension/banks/lfa/on_13500.wav",
+          "size": 143404,
+          "sha256": "4cdea0eed0fcb839705aae8d105d78fb172d7cb835d1392dd7b5cac66b9a56a7"
+        },
+        {
+          "path": "extension/banks/lfa/on_1500.wav",
+          "size": 138284,
+          "sha256": "e078a28fa14a4fdb54f4ee495af8c3a97ece34cc051c0e7659fc5d91956ad34e"
+        },
+        {
+          "path": "extension/banks/lfa/on_2250.wav",
+          "size": 145964,
+          "sha256": "e5af723242a00904e3e8767f63c059820080b761cca014f95be439467f0e5fe5"
+        },
+        {
+          "path": "extension/banks/lfa/on_3000.wav",
+          "size": 144044,
+          "sha256": "d79860eed25c6dffd2148f2447a81d661d00dc25d8b78236bac78d5002fac675"
+        },
+        {
+          "path": "extension/banks/lfa/on_3750.wav",
+          "size": 142892,
+          "sha256": "57d0a8b146c3a484f3f4dfe41496cc236cc0268c1216fa0e880d963f29cb878b"
+        },
+        {
+          "path": "extension/banks/lfa/on_4500.wav",
+          "size": 145964,
+          "sha256": "5456878b1984488b52e5a1ce55896330bc7f76c4f0371954ce0cd4e3b85c224e"
+        },
+        {
+          "path": "extension/banks/lfa/on_5250.wav",
+          "size": 144866,
+          "sha256": "d7e5fe775d3141af47c2f4c5198110ed2745ee6d5b2cfa44846e3721b9ad08de"
+        },
+        {
+          "path": "extension/banks/lfa/on_6000.wav",
+          "size": 144044,
+          "sha256": "6e3053f5b447e4b8a03d37160dca19e7b630458a7a99516d256006cb4f956283"
+        },
+        {
+          "path": "extension/banks/lfa/on_6750.wav",
+          "size": 143404,
+          "sha256": "f86d97cf8ee8adcca25ccf52fb67342bf06e7e22e38e1b985b475d0e452b9e85"
+        },
+        {
+          "path": "extension/banks/lfa/on_7500.wav",
+          "size": 142892,
+          "sha256": "9ab647ee8159a4b2abe4fc23994f614ac48f09b59d51afb88e4a472f21129c6d"
+        },
+        {
+          "path": "extension/banks/lfa/on_8250.wav",
+          "size": 144568,
+          "sha256": "5024f665488745432031c2e48885200df76d917ac2cbbc8140ebc406bdb9ead0"
+        },
+        {
+          "path": "extension/banks/lfa/on_9000.wav",
+          "size": 144044,
+          "sha256": "83324a7ae5399a8985f314e53a004fc438081edad5bbc9b03b61a98d58847374"
+        },
+        {
+          "path": "extension/banks/lfa/on_9750.wav",
+          "size": 143600,
+          "sha256": "7c611867cbfe707d3dee6b4046a50d4e428c6634f3053f74b8da95e2bce8b33d"
+        },
+        {
+          "path": "extension/downloads.py",
+          "size": 2784,
+          "sha256": "360cf29400bec308e7d2380e4978c8a1829c8f4947de7344d20591dd1cccec38"
+        },
+        {
+          "path": "extension/effects.py",
+          "size": 541,
+          "sha256": "361514aca4b0074300c9425e16b3df0cb2c234ef7d89efec319194421393da37"
+        },
+        {
+          "path": "extension/engines.json",
+          "size": 29731,
+          "sha256": "39bb1d05ed7b8386d1dea6dfe57032aa008badd8b1b67ec7138c14745afe63d6"
+        },
+        {
+          "path": "extension/garage.py",
+          "size": 2721,
+          "sha256": "1ae7e36012320301f4de717c5218ec2a21430542325cbc6c9ed9e05b367fbe88"
+        },
+        {
+          "path": "extension/governor.py",
+          "size": 1112,
+          "sha256": "9fb970a1f16da1e8fbf2880c804c3058fd543beba31602d3b04934e29c180c74"
+        },
+        {
+          "path": "extension/loops.py",
+          "size": 6468,
+          "sha256": "a4c511f386c3bbf0b132b6e3afcf5204facaa09f0574663083fbea5cd75ea1a2"
+        },
+        {
+          "path": "extension/model.py",
+          "size": 3898,
+          "sha256": "b0c7f71da6ad14eef4e6393ac6502cc0cbec248dcb44472d6cad5f96bec0b11f"
+        },
+        {
+          "path": "extension/pedal.py",
+          "size": 1943,
+          "sha256": "f97b70cda8d715962f40978d6e8b1fbc6bfef19909f130f7bcd520507ab6e65c"
+        },
+        {
+          "path": "extension/player.py",
+          "size": 7331,
+          "sha256": "5b27283b5f84d045e9fedad253ad5cda68b92bc444d0bbd87d0fa164f647ed79"
+        },
+        {
+          "path": "extension/pops.py",
+          "size": 13412,
+          "sha256": "72ce6cf39a265180ed6feb3937b0f29c25e08a8f3f15a753b29b262f5a9d1d05"
+        },
+        {
+          "path": "extension/profiles.py",
+          "size": 6305,
+          "sha256": "c7da4e047b689d9b2d8fb7818e960ea9481c44615a5a5f2b7102864357dd1ca2"
+        },
+        {
+          "path": "extension/pulse_client.py",
+          "size": 2338,
+          "sha256": "a7d150ac2eeec20dc5d18d6a39ce3ac670a319a42f57508ab256e9032843aca3"
+        },
+        {
+          "path": "extension/service.py",
+          "size": 2086,
+          "sha256": "a30a8961d86af3c7d54d6fb87f7e5a859f02baf0bf7ed3d1110ee6315c55cb4e"
+        },
+        {
+          "path": "extension/synth.py",
+          "size": 186,
+          "sha256": "cf07670b2a433dae71a507c186dcb33361d871a815315a03dfb384f66a1e12ea"
+        },
+        {
+          "path": "extension/turbo.py",
+          "size": 9227,
+          "sha256": "c89578c9645c6d5bb06e583ea6a01a30d6fe71bb3f70c6dc44fb6506c18af6cd"
+        },
+        {
+          "path": "extension/worker_downloads.py",
+          "size": 193,
+          "sha256": "7e485d51cea3e5d3120c6e21dfb4d2924c422a46c9f0fc097354c62d02908914"
+        },
+        {
+          "path": "extension/worker_player.py",
+          "size": 781,
+          "sha256": "66214baeafa201e31e77be76cce471234daf3c6669f1379487e0847edba73aea"
         }
       ]
     }

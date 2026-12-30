@@ -1,19 +1,22 @@
-# Firestar’s Workshop
+# Engine Sounds for StarPilot
 
-This is the example repo that comes with ZeroG. If you removed it, go to **Galaxy → ZeroG → Sources**, pick **GitHub** and enter `firestar5683/ZeroG`.
+A [ZeroG](https://github.com/firestar5683/ZeroG) module that plays an engine through your car speakers. It follows your speed and acceleration on every car, and your gas pedal on Fords and Hyundai/Kia/Genesis CAN FD EVs.
 
-[**Make your own module**](HOWTO.md) · [Instructions for your AI agent](ZEROG_AGENT.md)
+## What you need
 
-| Module | What you're getting |
-| --- | --- |
-| [StarBoard](modules/starboard) | Six styles for the onroad screen and Galaxy. To mix panels, road colors and widgets, open **Installed** and tap **Settings** on StarBoard. |
-| [Sad Trombone](modules/sad-trombone) | Plays a sad trombone when you engage. Works with or without StarBoard. |
-| [Dodge Intrepid Port](modules/dodge-intrepid) | Install it and restart to add a 2003 Dodge Intrepid to the vehicle list. Yes, you can select it. No, it won't drive a Dodge Intrepid. Dashcam Mode only. Switch back to Auto before removing it. |
+- A StarPilot build whose ZeroG supports per-job network access (`JobNetwork` in `zerog_api.json`).
+- Spotify turned on in StarPilot. Engine Sounds plays through the same connection to your car speakers.
 
-## ZeroG Studio
+## Use it
 
-From this folder, run `python3 zerog.py studio --starpilot ../StarPilot` and open the local link. Use the path to a StarPilot checkout you trust.
+1. In **Galaxy → ZeroG → Sources**, add this repository, then install **Engine Sounds** and restart.
+2. With the car off, open the module and choose an engine. LFA is included. The other ten download over Wi-Fi first (3–7 MB each) and are selected when they finish.
+3. Drive. Nothing is downloaded while driving, and no internet is needed.
 
-Try **API explorer → carState → vEgo** to build a dashboard. Studio generates the Python service and manifest. Use **Replay** to feed it sample data and **Manifest** to edit the listing and cards. [See how to preview it, check other releases and try it on your comma](HOWTO.md#zerog-studio).
+The engine goes quiet during StarPilot alerts. **Last drive** shows whether it followed the gas pedal, how much CPU it used and whether it had to pause.
 
-[Make your own StarBoard theme](HOWTO.md#make-a-starboard-theme)
+Engine recordings and their licenses are listed in [LICENSE.txt](modules/engine-sounds/files/extension/LICENSE.txt).
+
+## Develop
+
+`STARPILOT=../StarPilot python3 -m unittest discover -s tests` (Linux, needs numpy). See [HOWTO.md](HOWTO.md) for ZeroG's own tools.
