@@ -34,6 +34,8 @@ class Pedal:
     self.trusted = True
 
   def update(self, packets):
+    """Whether these packets had the pedal in them."""
+    found = False
     for stamp, frames in packets:
       for address, data, bus in frames:
         # Buses from 128 up are echoes of frames the comma sent.
@@ -41,6 +43,8 @@ class Pedal:
           continue
         self.bus = bus
         self.travel, self.stamp = min(max(self.decode(data), 0.0), 1.0), stamp
+        found = True
+    return found
 
   def read(self, now, gas_pressed):
     """Travel 0..1, or 0 to use acceleration. A reading that contradicts the car's own pedal state is dropped for good."""

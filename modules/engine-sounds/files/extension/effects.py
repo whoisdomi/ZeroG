@@ -6,11 +6,13 @@ from .profiles import Profile
 from .turbo import Turbo
 
 
-def layers(profile: Profile, sample_rate: int) -> list:
+def layers(profile: Profile, sample_rate: int, rest=None) -> list:
   out: list = []
   if profile.pops:
     out.append(Pops(profile.pops, profile.idle_rpm, profile.redline_rpm, sample_rate, burble=profile.burble,
-                    pitch=profile.pop_pitch))
+                    pitch=profile.pop_pitch, rest=rest))
   if profile.turbo:
+    if rest:
+      rest(0.5)
     out.append(Turbo(profile.turbo, profile.idle_rpm, profile.redline_rpm, sample_rate))
   return out

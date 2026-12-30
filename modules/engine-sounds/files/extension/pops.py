@@ -98,11 +98,20 @@ def _crackle(rng: np.random.Generator, sample_rate: int) -> np.ndarray:
   return _normalised(out, sample_rate)
 
 
-def library(sample_rate: int = SAMPLE_RATE, seed: int = 3) -> dict[str, list[np.ndarray]]:
+def library(sample_rate: int = SAMPLE_RATE, seed: int = 3, rest=None) -> dict[str, list[np.ndarray]]:
+  """rest(seconds of CPU the next sample can take) is called between samples, to spread the work out."""
   rng = np.random.default_rng(seed)
-  return {'burble': [_normalised(_thump(rng, sample_rate, (120.0, 210.0), (0.008, 0.016)), sample_rate) for _ in range(LIBRARY_SIZE)],
-          'pop': [_normalised(_thump(rng, sample_rate, (190.0, 320.0), (0.004, 0.009)), sample_rate) for _ in range(LIBRARY_SIZE)],
-          'crackle': [_crackle(rng, sample_rate) for _ in range(LIBRARY_SIZE)]}
+  make = {'burble': lambda: _normalised(_thump(rng, sample_rate, (120.0, 210.0), (0.008, 0.016)), sample_rate),
+          'pop': lambda: _normalised(_thump(rng, sample_rate, (190.0, 320.0), (0.004, 0.009)), sample_rate),
+          'crackle': lambda: _crackle(rng, sample_rate)}
+  out = {}
+  for kind in KINDS:
+    out[kind] = []
+    for _ in range(LIBRARY_SIZE):
+      if rest:
+        rest(0.05)
+      out[kind].append(make[kind]())
+  return out
 
 
 def load_grains(path: Path = GRAINS, sample_rate: int = SAMPLE_RATE) -> list[np.ndarray]:
@@ -133,12 +142,15 @@ def _lowered(sample: np.ndarray, pitch: float) -> np.ndarray:
 
 class Pops:
   def __init__(self, intensity: float, idle_rpm: float, redline_rpm: float, sample_rate: int = SAMPLE_RATE, seed: int = 5,
-               burble: bool = False, pitch: float = 1.0):
+               burble: bool = False, pitch: float = 1.0, rest=None):
     self.intensity = intensity
     self.min_rpm = max(idle_rpm, MIN_RPM_SHARE * redline_rpm)
     self.redline_rpm = redline_rpm
     self.sample_rate = sample_rate
-    self.samples = {kind: [_lowered(sample, pitch) for sample in samples] for kind, samples in library(sample_rate).items()}
+    self.samples = {kind: [_lowered(sample, pitch) for sample in samples]
+                    for kind, samples in library(sample_rate, rest=rest).items()}
+    if rest:
+      rest(0.3)
     self.grains = [_lowered(grain, pitch) for grain in load_grains(sample_rate=sample_rate)] if burble else []
     self.burble = bool(self.grains)
     self.longest = max(len(sample) for samples in (*self.samples.values(), self.grains) for sample in samples)

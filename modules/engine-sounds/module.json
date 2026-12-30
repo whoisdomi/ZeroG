@@ -1,7 +1,7 @@
 {
   "id": "engine-sounds",
   "name": "Engine Sounds",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "whoisdomi",
   "description": "Engine sound through your car speakers that follows speed and gas. Choose and download engines while parked.",
   "experimental": true,
@@ -182,5 +182,5 @@
       }
     ]
   },
-  "notes": "Smaller cards. Engines show just their status or download size."
+  "notes": "Fixes engine sounds stopping before they play. The sound starts 15 to 35 seconds after the car turns on."
 }

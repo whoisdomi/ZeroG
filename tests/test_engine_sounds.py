@@ -154,6 +154,8 @@ class Pedals(unittest.TestCase):
     reader.update([(10, [(0x204, raw, 128), (0x204, raw, 0)])])
     self.assertAlmostEqual(reader.read(20, True), 0.5)
     self.assertEqual(reader.bus, 0)
+    self.assertTrue(reader.update([(11, [(0x204, raw, 0)])]))
+    self.assertFalse(reader.update([(12, [(0x205, raw, 0), (0x204, raw, 128)])]))
 
   def test_other_cars_have_none(self):
     self.assertIsNone(pedal.signal(types.SimpleNamespace(brand='toyota')))
@@ -182,9 +184,37 @@ class Governing(unittest.TestCase):
       clock.now += 0.02
       clock.used += 0.004
       history.append((clock.now, clock.used))
+    self.check(history)
+
+  def check(self, history):
     for start, used in history:
       later = [value for now, value in history if start <= now <= start + 10]
       self.assertLess(later[-1] - used, 1.0)
+
+  def test_startup_and_playback_stay_under_the_limit(self):
+    clock = Clock()
+    history = [(0.0, 0.0)]
+
+    def sleep(seconds):
+      history.append((clock.now, clock.used))
+      clock.now += seconds
+      history.append((clock.now, clock.used))
+    clock.sleep = sleep
+    gov = clock.governor()
+    for cost in (0.6, 0.25, 0.65, 0.3, 0.25, 0.2, *[0.05] * 36, 0.3, 0.5):
+      gov.room(cost)
+      clock.used += cost
+      clock.now += cost * 2
+      history.append((clock.now, clock.used))
+    gov.settle()
+    end = clock.now + 30
+    while clock.now < end:
+      if gov.update() < 0:
+        gov.settle()
+      clock.now += 0.04
+      clock.used += 0.003
+      history.append((clock.now, clock.used))
+    self.check(history)
 
 
 class Car:
@@ -270,7 +300,7 @@ class Playing(Case):
       play.step(0.5)
       engine.assert_not_called()
       play.step(1.5)
-      engine.assert_called_once_with('hellcat', None)
+      engine.assert_called_once_with('hellcat', None, play.governor.room)
 
 
 class Mixing(unittest.TestCase):

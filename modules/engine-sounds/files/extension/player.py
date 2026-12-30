@@ -23,7 +23,7 @@ FIRST_REPORT_SECONDS = 5.0
 ALERT_BLOCKS = 3
 LOST_NS = 500_000_000
 RETRY_SECONDS = 1.0
-CORES = (0, 1, 2, 3, 4, 5)    # 6 is the camera's and 7 the driving model's
+CORES = (4, 5)    # fast cores use less CPU time; 6 is the camera's and 7 the driving model's
 
 
 def bank(name, root=None):
@@ -39,11 +39,11 @@ def bank(name, root=None):
 class Engine:
   """Car state in, PCM blocks out."""
 
-  def __init__(self, name, root=None):
+  def __init__(self, name, root=None, rest=None):
     self.name, loops = bank(name, root)
     self.profile = get(self.name)
     self.model = EngineModel(self.profile)
-    self.synth = LoopSynth(self.profile, loops)
+    self.synth = LoopSynth(self.profile, loops, rest=rest)
     self.volume = 0.0
 
   def block(self, pedal, speed, accel, in_gear, volume):
@@ -56,9 +56,14 @@ class Engine:
 class Car:
   """Live state from StarPilot's messages. Reads only the newest ones, which costs far less than a SubMaster."""
 
-  def __init__(self, follow_pedal):
+  def __init__(self, follow_pedal, governor):
+    governor.room(0.25)
+    import capnp  # noqa: F401
+    governor.room(0.65)
     from openpilot.cereal import messaging
+    governor.room(0.3)
     from opendbc.car.structs import car
+    governor.room(0.25)
     from openpilot.common.params import Params
     from . import pedal
     self.messaging = messaging
@@ -70,8 +75,11 @@ class Car:
     self.gas = self.alert = self.valid = False
     self.seen = self.blocks = 0
     self.pedal = self.can = None
-    raw = Params().get('CarParams') if follow_pedal else None
-    if raw:
+    if follow_pedal:
+      # Absent until StarPilot has identified the car.
+      while not (raw := Params().get('CarParams')):
+        governor.sleep(1.0)
+      governor.room(0.5)
       with car.CarParams.from_bytes(raw) as cp:
         known = pedal.signal(cp)
       if known:
@@ -100,9 +108,10 @@ class Car:
     travel = 0.0
     if self.pedal is not None:
       raw = self.messaging.drain_sock_raw(self.can)
-      if raw:
-        # Two packets, because a car may send its pedal at half the rate of the packets.
-        self.pedal.update(self.parse(raw[-2:]))
+      # A car may send its pedal at half the rate of the packets.
+      for packet in raw[:-3:-1]:
+        if self.pedal.update(self.parse([packet])):
+          break
       travel = self.pedal.read(now, self.gas)
     return travel, *self.live, self.valid and now - self.seen < LOST_NS and not self.alert
 
@@ -132,13 +141,17 @@ class Player:
   def __init__(self, car, connect, governor, root=None):
     self.car, self.connect, self.governor, self.root = car, connect, governor, root
     self.choice = garage.choice(root)
-    self.engine = Engine(self.choice['engine'], root)
+    self.engine = self.load(self.choice['engine'])
     self.writer = None
     self.state = 'Waiting for the car speakers'
     self.pauses = 0
     self.busiest = 0.0
     self.choice_at = self.report_at = 0.0
     governor.settle()
+
+  def load(self, name):
+    self.governor.room(0.2)
+    return Engine(name, self.root, self.governor.room)
 
   def report(self, now):
     self.report_at = now + REPORT_SECONDS
@@ -150,7 +163,7 @@ class Player:
     self.choice_at = now + CHOICE_SECONDS
     chosen = garage.choice(self.root)
     if chosen['engine'] != self.choice['engine']:
-      self.engine = Engine(chosen['engine'], self.root)
+      self.engine = self.load(chosen['engine'])
       self.governor.settle()
     self.choice = chosen
 
@@ -201,8 +214,8 @@ def run(follow_pedal, governor):
     os.sched_setaffinity(0, CORES)
   except (AttributeError, OSError):
     pass
-  car = Car(follow_pedal)
-  governor.settle()
+  car = Car(follow_pedal, governor)
+  governor.room(0.2)
   player = Player(car, server(), governor)
   while True:
     wait = player.step(time.monotonic())

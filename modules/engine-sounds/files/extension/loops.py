@@ -72,14 +72,14 @@ def load_bank(directory: Path, sample_rate: int = SAMPLE_RATE) -> dict[str, tupl
 class LoopSynth:
   """Kept to few, small float32 operations: a comma runs this 25 times a second on a tenth of one core."""
 
-  def __init__(self, profile: Profile, bank: dict, sample_rate: int = SAMPLE_RATE):
+  def __init__(self, profile: Profile, bank: dict, sample_rate: int = SAMPLE_RATE, rest=None):
     self.profile = profile
     self.bank = {layer: (points.tolist(), loops) for layer, (points, loops) in bank.items()}
     self.split = bank['off'] is not bank['on']
     self.positions = {layer: [0.0] * len(loops) for layer, (_, loops) in bank.items()}
     self.rpm = profile.idle_rpm
     self.levels: dict[str, dict[int, float]] = {layer: {} for layer in bank}
-    self.effects = effects.layers(profile, sample_rate)
+    self.effects = effects.layers(profile, sample_rate, rest)
     self.count = self.curve = self.ramp = np.zeros(0, dtype=np.float32)
 
   def _layer(self, out: np.ndarray, layer: str, rpm: float, gain: float) -> None:

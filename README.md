@@ -13,7 +13,7 @@ A [ZeroG](https://github.com/firestar5683/ZeroG) module that plays an engine thr
 2. With the car off, open the module and choose an engine. LFA is included. The other ten download over Wi-Fi first (3–7 MB each) and are selected when they finish.
 3. Drive. Nothing is downloaded while driving.
 
-The engine goes quiet during StarPilot alerts. **Last drive** shows whether it followed the gas pedal, how much CPU it used and whether it had to pause.
+The engine starts 15 to 35 seconds after the car turns on, because ZeroG limits how fast it can load. It goes quiet during StarPilot alerts. **Last drive** shows whether it followed the gas pedal, how much CPU it used and whether it had to pause.
 
 Engine recordings and their licenses are listed in [LICENSE.txt](modules/engine-sounds/files/extension/LICENSE.txt).
 

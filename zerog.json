@@ -5,7 +5,7 @@
     {
       "id": "engine-sounds",
       "name": "Engine Sounds",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "whoisdomi",
       "description": "Engine sound through your car speakers that follows speed and gas. Choose and download engines while parked.",
       "experimental": true,
@@ -23,7 +23,7 @@
           "default": true
         }
       ],
-      "notes": "Smaller cards. Engines show just their status or download size.",
+      "notes": "Fixes engine sounds stopping before they play. The sound starts 15 to 35 seconds after the car turns on.",
       "port": {
         "platforms": [],
         "dashcam": false,
@@ -380,8 +380,8 @@
         },
         {
           "path": "extension/effects.py",
-          "size": 541,
-          "sha256": "361514aca4b0074300c9425e16b3df0cb2c234ef7d89efec319194421393da37"
+          "size": 592,
+          "sha256": "96ac489e8d6d3e25b5b0f476d877c90f5298c15626f9b40188ad340df937c764"
         },
         {
           "path": "extension/engines.json",
@@ -395,13 +395,13 @@
         },
         {
           "path": "extension/governor.py",
-          "size": 1112,
-          "sha256": "9fb970a1f16da1e8fbf2880c804c3058fd543beba31602d3b04934e29c180c74"
+          "size": 1638,
+          "sha256": "cab35d0c3be94786a577c67ad0e6363c7d3d2faae744c50a42bb4e4a00a45825"
         },
         {
           "path": "extension/loops.py",
-          "size": 6468,
-          "sha256": "a4c511f386c3bbf0b132b6e3afcf5204facaa09f0574663083fbea5cd75ea1a2"
+          "size": 6485,
+          "sha256": "22a609a951cb1ee216a55cc36eea7fe1cf492b931f5a540cf627202e6a5db1c2"
         },
         {
           "path": "extension/model.py",
@@ -410,18 +410,18 @@
         },
         {
           "path": "extension/pedal.py",
-          "size": 1943,
-          "sha256": "f97b70cda8d715962f40978d6e8b1fbc6bfef19909f130f7bcd520507ab6e65c"
+          "size": 2054,
+          "sha256": "c897a58da2d0f5d375427b4a553633e5c3f0f93f313145c28f8ed4882a839448"
         },
         {
           "path": "extension/player.py",
-          "size": 7331,
-          "sha256": "5b27283b5f84d045e9fedad253ad5cda68b92bc444d0bbd87d0fa164f647ed79"
+          "size": 7738,
+          "sha256": "2887e40965fde6b9d9113f3d84104a5fd54472136e0c665738bb3806053b6248"
         },
         {
           "path": "extension/pops.py",
-          "size": 13412,
-          "sha256": "72ce6cf39a265180ed6feb3937b0f29c25e08a8f3f15a753b29b262f5a9d1d05"
+          "size": 13699,
+          "sha256": "73d170a654e3791ad8c93f5edd91316e5066c8f99d82cb339cb3b4e6f529f2f0"
         },
         {
           "path": "extension/profiles.py",
@@ -455,8 +455,8 @@
         },
         {
           "path": "extension/worker_player.py",
-          "size": 781,
-          "sha256": "66214baeafa201e31e77be76cce471234daf3c6669f1379487e0847edba73aea"
+          "size": 971,
+          "sha256": "ab7646994756a6c8390a9bd73d2b37968d710917098910008f832320676403a5"
         }
       ]
     }
