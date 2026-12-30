@@ -50,7 +50,7 @@ def download(engine, allowed=unmetered, opener=urlopen, governor=None, root=None
     raise Unavailable('Not enough free space')
   total = sum(length for group in groups for length, _ in garage.GROUPS[group].values()) or 1
   done = 0
-  report(engine, 'Starting download', root)
+  report(engine, 'Starting', root)
   for group in groups:
     folder = root / group
     folder.mkdir(exist_ok=True)
@@ -62,7 +62,7 @@ def download(engine, allowed=unmetered, opener=urlopen, governor=None, root=None
           raise Unavailable('Connect to Wi-Fi to download')
         fetch(f"{garage.CATALOG['base']}/{group}/{name}", folder / name, length, sha, opener)
       done += length
-      report(engine, f'Downloading {100 * done // total}%', root)
+      report(engine, f'{100 * done // total}%', root)
       governor.settle()
     (folder / '.complete').write_text(garage.digest(group))
   with garage.changing(root) as choice:

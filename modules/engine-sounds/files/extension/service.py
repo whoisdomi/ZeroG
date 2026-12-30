@@ -30,7 +30,7 @@ def last_drive():
   if 'error' in drive or 'cpu' not in drive:
     return str(drive.get('state', 'Unknown'))[:128]
   label = garage.ENGINES.get(drive['engine'], {}).get('label', '')
-  parts = [label, drive['state'], 'gas pedal' if drive['pedal'] else 'acceleration', f"{drive['cpu']}% CPU at most"]
+  parts = [label, drive['state'], 'gas pedal' if drive['pedal'] else 'acceleration', f"{drive['cpu']}% CPU"]
   if drive['pauses']:
     parts.append(f"{drive['pauses']} pauses")
   return ' · '.join(parts)[:128]
@@ -48,7 +48,7 @@ def status():
     elif name == garage.STARTER or not garage.missing(name):
       text = 'Ready'
     else:
-      text = f'{garage.size(name) / 1e6:.1f} MB download'
+      text = f'{garage.size(name) / 1e6:.1f} MB'
     result['engine_' + name] = text or 'Waiting for internet'
   return result
 

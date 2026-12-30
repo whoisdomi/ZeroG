@@ -5,7 +5,7 @@
     {
       "id": "engine-sounds",
       "name": "Engine Sounds",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "whoisdomi",
       "description": "Engine sound through your car speakers that follows speed and gas. Choose and download engines while parked.",
       "experimental": true,
@@ -23,6 +23,7 @@
           "default": true
         }
       ],
+      "notes": "Smaller cards. Engines show just their status or download size.",
       "port": {
         "platforms": [],
         "dashcam": false,
@@ -66,126 +67,127 @@
               "id": "now",
               "surface": "galaxy",
               "title": "Engine",
-              "text": "Starts after a restart",
-              "key": "now"
+              "key": "now",
+              "style": "compact"
             },
             {
               "id": "louder",
               "surface": "galaxy",
               "title": "Volume",
-              "text": "Turn up",
               "key": "volume",
-              "action": "volume_up"
+              "action": "volume_up",
+              "style": "compact"
             },
             {
               "id": "quieter",
               "surface": "galaxy",
               "title": "Volume",
-              "text": "Turn down",
               "key": "volume",
-              "action": "volume_down"
+              "action": "volume_down",
+              "style": "compact"
             },
             {
               "id": "bmw_m3",
               "surface": "galaxy",
               "title": "BMW M3",
-              "text": "Waiting",
               "key": "engine_bmw_m3",
-              "action": "choose_bmw_m3"
+              "action": "choose_bmw_m3",
+              "style": "compact"
             },
             {
               "id": "bmw_m3_deep",
               "surface": "galaxy",
               "title": "BMW M3 Deep",
-              "text": "Waiting",
               "key": "engine_bmw_m3_deep",
-              "action": "choose_bmw_m3_deep"
+              "action": "choose_bmw_m3_deep",
+              "style": "compact"
             },
             {
               "id": "f1_car",
               "surface": "galaxy",
               "title": "F1 Car",
-              "text": "Waiting",
               "key": "engine_f1_car",
-              "action": "choose_f1_car"
+              "action": "choose_f1_car",
+              "style": "compact"
             },
             {
               "id": "ferrari_f136",
               "surface": "galaxy",
               "title": "Ferrari F136",
-              "text": "Waiting",
               "key": "engine_ferrari_f136",
-              "action": "choose_ferrari_f136"
+              "action": "choose_ferrari_f136",
+              "style": "compact"
             },
             {
               "id": "hellcat",
               "surface": "galaxy",
               "title": "Hellcat",
-              "text": "Waiting",
               "key": "engine_hellcat",
-              "action": "choose_hellcat"
+              "action": "choose_hellcat",
+              "style": "compact"
             },
             {
               "id": "ioniq_5n",
               "surface": "galaxy",
               "title": "Ioniq 5N Ignition",
-              "text": "Waiting",
               "key": "engine_ioniq_5n",
-              "action": "choose_ioniq_5n"
+              "action": "choose_ioniq_5n",
+              "style": "compact"
             },
             {
               "id": "jaguar_ftype",
               "surface": "galaxy",
               "title": "Jaguar F-Type",
-              "text": "Waiting",
               "key": "engine_jaguar_ftype",
-              "action": "choose_jaguar_ftype"
+              "action": "choose_jaguar_ftype",
+              "style": "compact"
             },
             {
               "id": "lfa",
               "surface": "galaxy",
               "title": "LFA",
-              "text": "Waiting",
               "key": "engine_lfa",
-              "action": "choose_lfa"
+              "action": "choose_lfa",
+              "style": "compact"
             },
             {
               "id": "nissan_super_gt",
               "surface": "galaxy",
               "title": "Nissan Super GT1",
-              "text": "Waiting",
               "key": "engine_nissan_super_gt",
-              "action": "choose_nissan_super_gt"
+              "action": "choose_nissan_super_gt",
+              "style": "compact"
             },
             {
               "id": "nissan_super_gt2",
               "surface": "galaxy",
               "title": "Nissan Super GT2",
-              "text": "Waiting",
               "key": "engine_nissan_super_gt2",
-              "action": "choose_nissan_super_gt2"
+              "action": "choose_nissan_super_gt2",
+              "style": "compact"
             },
             {
               "id": "supra_turbo",
               "surface": "galaxy",
               "title": "Supra Turbo",
-              "text": "Waiting",
               "key": "engine_supra_turbo",
-              "action": "choose_supra_turbo"
-            },
-            {
-              "id": "last",
-              "surface": "galaxy",
-              "title": "Last drive",
-              "text": "No drives yet",
-              "key": "last"
+              "action": "choose_supra_turbo",
+              "style": "compact"
             },
             {
               "id": "remove",
               "surface": "galaxy",
               "title": "Downloads",
               "text": "Delete every downloaded engine",
-              "action": "remove_downloads"
+              "action": "remove_downloads",
+              "style": "compact"
+            },
+            {
+              "id": "last",
+              "surface": "galaxy",
+              "title": "Last drive",
+              "key": "last",
+              "style": "hero"
             }
           ]
         }
@@ -373,8 +375,8 @@
         },
         {
           "path": "extension/downloads.py",
-          "size": 2784,
-          "sha256": "360cf29400bec308e7d2380e4978c8a1829c8f4947de7344d20591dd1cccec38"
+          "size": 2763,
+          "sha256": "29a8734b462639e1ff4b4deaeb025e2a450abf687a12dd76c974678b4556517d"
         },
         {
           "path": "extension/effects.py",
@@ -433,8 +435,8 @@
         },
         {
           "path": "extension/service.py",
-          "size": 2086,
-          "sha256": "a30a8961d86af3c7d54d6fb87f7e5a859f02baf0bf7ed3d1110ee6315c55cb4e"
+          "size": 2069,
+          "sha256": "5a329ce2b94b30b31a284099e807088656b40a8adc5fdf9b21868afc644e500a"
         },
         {
           "path": "extension/synth.py",

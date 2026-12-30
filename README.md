@@ -5,13 +5,13 @@ A [ZeroG](https://github.com/firestar5683/ZeroG) module that plays an engine thr
 ## What you need
 
 - A StarPilot build whose ZeroG supports per-job network access (`JobNetwork` in `zerog_api.json`).
-- Spotify turned on in StarPilot. Engine Sounds plays through the same connection to your car speakers.
+- Your car chosen under where music plays on Galaxy's Spotify page. Spotify itself can stay off if your build keeps the car's audio open for modules. Otherwise it has to be on.
 
 ## Use it
 
 1. In **Galaxy → ZeroG → Sources**, add this repository, then install **Engine Sounds** and restart.
 2. With the car off, open the module and choose an engine. LFA is included. The other ten download over Wi-Fi first (3–7 MB each) and are selected when they finish.
-3. Drive. Nothing is downloaded while driving, and no internet is needed.
+3. Drive. Nothing is downloaded while driving.
 
 The engine goes quiet during StarPilot alerts. **Last drive** shows whether it followed the gas pedal, how much CPU it used and whether it had to pause.
 
